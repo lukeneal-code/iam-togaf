@@ -41,8 +41,8 @@ const styles: Record<string, React.CSSProperties> = {
     height: '100vh',
     width: '100vw',
     overflow: 'hidden',
-    backgroundColor: '#f8fafc',
-    fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
+    background: 'linear-gradient(180deg, #87ceeb 0%, #e0f3ff 50%, #f0f9ff 100%)',
+    fontFamily: "'Segoe UI', Tahoma, Geneva, sans-serif",
   },
   body: {
     display: 'flex',

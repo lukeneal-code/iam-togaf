@@ -22,12 +22,14 @@ export const Badge: React.FC<BadgeProps> = ({
   const baseStyles: React.CSSProperties = {
     display: 'inline-flex',
     alignItems: 'center',
-    padding: '2px 8px',
+    padding: '3px 10px',
     borderRadius: '9999px',
     fontSize: '12px',
     fontWeight: 500,
     lineHeight: '16px',
     whiteSpace: 'nowrap',
+    fontFamily: "'Segoe UI', Tahoma, sans-serif",
+    boxShadow: '0 1px 3px rgba(0, 120, 212, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.7)',
   };
 
   const variantStyles: React.CSSProperties =
@@ -35,11 +37,12 @@ export const Badge: React.FC<BadgeProps> = ({
       ? {
           border: `1px solid ${color || '#6b7280'}`,
           color: color || '#6b7280',
-          backgroundColor: 'transparent',
+          background: 'rgba(255, 255, 255, 0.5)',
         }
       : {
-          backgroundColor: backgroundColor || '#e5e7eb',
+          background: backgroundColor || '#e5e7eb',
           color: color || '#374151',
+          border: '1px solid rgba(255, 255, 255, 0.6)',
         };
 
   return (
@@ -61,10 +64,10 @@ interface RiskBadgeProps {
 }
 
 const riskConfig: Record<RiskLevel, { color: string; bg: string; label: string }> = {
-  critical: { color: '#991b1b', bg: '#fee2e2', label: 'Critical' },
-  high: { color: '#9a3412', bg: '#ffedd5', label: 'High' },
-  medium: { color: '#854d0e', bg: '#fef9c3', label: 'Medium' },
-  low: { color: '#166534', bg: '#dcfce7', label: 'Low' },
+  critical: { color: '#e81123', bg: 'linear-gradient(180deg, #ffe6e9 0%, #ffccd2 100%)', label: 'Critical' },
+  high: { color: '#ff6d00', bg: 'linear-gradient(180deg, #fff0e0 0%, #ffe4c8 100%)', label: 'High' },
+  medium: { color: '#ffb300', bg: 'linear-gradient(180deg, #fff9e0 0%, #fff3c8 100%)', label: 'Medium' },
+  low: { color: '#107c10', bg: 'linear-gradient(180deg, #e6f7e6 0%, #ccf0cc 100%)', label: 'Low' },
 };
 
 export const RiskBadge: React.FC<RiskBadgeProps> = ({ level, className }) => {
@@ -85,10 +88,10 @@ interface StatusBadgeProps {
 }
 
 const statusConfig: Record<ComponentStatus, { color: string; bg: string; label: string }> = {
-  active: { color: '#166534', bg: '#dcfce7', label: 'Active' },
-  planned: { color: '#1e40af', bg: '#dbeafe', label: 'Planned' },
-  deprecated: { color: '#9a3412', bg: '#ffedd5', label: 'Deprecated' },
-  inactive: { color: '#374151', bg: '#f3f4f6', label: 'Inactive' },
+  active: { color: '#107c10', bg: 'linear-gradient(180deg, #e6f7e6 0%, #c8f7dc 100%)', label: 'Active' },
+  planned: { color: '#0078d4', bg: 'linear-gradient(180deg, #e6f2ff 0%, #cce5ff 100%)', label: 'Planned' },
+  deprecated: { color: '#ff8c00', bg: 'linear-gradient(180deg, #fff5e6 0%, #ffe4b8 100%)', label: 'Deprecated' },
+  inactive: { color: '#4a6785', bg: 'linear-gradient(180deg, #f0f9ff 0%, #e8f4fc 100%)', label: 'Inactive' },
 };
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className }) => {
@@ -119,10 +122,10 @@ interface ComplianceBadgeProps {
 }
 
 const complianceColors: Record<string, { color: string; bg: string }> = {
-  compliant: { color: '#166534', bg: '#dcfce7' },
-  partial: { color: '#854d0e', bg: '#fef9c3' },
-  'non-compliant': { color: '#991b1b', bg: '#fee2e2' },
-  'not-applicable': { color: '#374151', bg: '#f3f4f6' },
+  compliant: { color: '#107c10', bg: 'linear-gradient(180deg, #e6f7e6 0%, #c8f7dc 100%)' },
+  partial: { color: '#ffb300', bg: 'linear-gradient(180deg, #fff9e0 0%, #fff3c8 100%)' },
+  'non-compliant': { color: '#e81123', bg: 'linear-gradient(180deg, #ffe6e9 0%, #ffccd2 100%)' },
+  'not-applicable': { color: '#4a6785', bg: 'linear-gradient(180deg, #f0f9ff 0%, #e8f4fc 100%)' },
 };
 
 export const ComplianceBadge: React.FC<ComplianceBadgeProps> = ({
@@ -170,12 +173,12 @@ interface DomainBadgeProps {
 }
 
 const domainColors: Record<string, { color: string; bg: string }> = {
-  identity: { color: '#1e40af', bg: '#dbeafe' },
-  authentication: { color: '#991b1b', bg: '#fee2e2' },
-  authorization: { color: '#166534', bg: '#dcfce7' },
-  governance: { color: '#6b21a8', bg: '#f3e8ff' },
-  monitoring: { color: '#9a3412', bg: '#ffedd5' },
-  infrastructure: { color: '#374151', bg: '#f3f4f6' },
+  identity: { color: '#0078d4', bg: 'linear-gradient(180deg, #e6f2ff 0%, #cce5ff 100%)' },
+  authentication: { color: '#e81123', bg: 'linear-gradient(180deg, #ffe6e9 0%, #ffccd2 100%)' },
+  authorization: { color: '#107c10', bg: 'linear-gradient(180deg, #e6f7e6 0%, #c8f7dc 100%)' },
+  governance: { color: '#8661c5', bg: 'linear-gradient(180deg, #f3eeff 0%, #e4d9fc 100%)' },
+  monitoring: { color: '#ff8c00', bg: 'linear-gradient(180deg, #fff5e6 0%, #ffe4b8 100%)' },
+  infrastructure: { color: '#5c6bc0', bg: 'linear-gradient(180deg, #eef1ff 0%, #e0e4ff 100%)' },
 };
 
 export const DomainBadge: React.FC<DomainBadgeProps> = ({ domain, className }) => {

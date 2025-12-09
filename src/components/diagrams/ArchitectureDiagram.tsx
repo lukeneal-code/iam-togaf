@@ -180,8 +180,10 @@ const ArchitectureDiagram: React.FC = () => {
         width: '100%',
         height: '100%',
         overflow: 'hidden',
-        backgroundColor: '#f8fafc',
-        borderRadius: '8px',
+        background: 'linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(224,243,255,0.9) 100%)',
+        borderRadius: '16px',
+        border: '1px solid rgba(255, 255, 255, 0.9)',
+        boxShadow: '0 8px 32px rgba(0, 120, 212, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
         position: 'relative',
       }}
     >
@@ -206,15 +208,17 @@ const ArchitectureDiagram: React.FC = () => {
           style={{
             width: 32,
             height: 32,
-            border: '1px solid #e2e8f0',
-            borderRadius: 6,
-            backgroundColor: 'white',
+            background: 'linear-gradient(180deg, #ffffff 0%, #e6f2ff 50%, #cce5ff 100%)',
+            border: '1px solid rgba(0, 120, 212, 0.3)',
+            borderRadius: 8,
             cursor: 'pointer',
             fontSize: 18,
             fontWeight: 'bold',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            color: '#0078d4',
+            boxShadow: '0 2px 4px rgba(0, 120, 212, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
           }}
           aria-label="Zoom in"
         >
@@ -229,15 +233,17 @@ const ArchitectureDiagram: React.FC = () => {
           style={{
             width: 32,
             height: 32,
-            border: '1px solid #e2e8f0',
-            borderRadius: 6,
-            backgroundColor: 'white',
+            background: 'linear-gradient(180deg, #ffffff 0%, #e6f2ff 50%, #cce5ff 100%)',
+            border: '1px solid rgba(0, 120, 212, 0.3)',
+            borderRadius: 8,
             cursor: 'pointer',
             fontSize: 18,
             fontWeight: 'bold',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            color: '#0078d4',
+            boxShadow: '0 2px 4px rgba(0, 120, 212, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
           }}
           aria-label="Zoom out"
         >
@@ -248,14 +254,16 @@ const ArchitectureDiagram: React.FC = () => {
           style={{
             width: 32,
             height: 32,
-            border: '1px solid #e2e8f0',
-            borderRadius: 6,
-            backgroundColor: 'white',
+            background: 'linear-gradient(180deg, #ffffff 0%, #e6f2ff 50%, #cce5ff 100%)',
+            border: '1px solid rgba(0, 120, 212, 0.3)',
+            borderRadius: 8,
             cursor: 'pointer',
             fontSize: 12,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            color: '#0078d4',
+            boxShadow: '0 2px 4px rgba(0, 120, 212, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
           }}
           aria-label="Reset view"
           title="Reset view"
@@ -367,11 +375,15 @@ const ArchitectureDiagram: React.FC = () => {
             left: '50%',
             transform: 'translate(-50%, -50%)',
             textAlign: 'center',
-            color: '#64748b',
+            padding: 32,
+            background: 'linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(224,243,255,0.9) 100%)',
+            borderRadius: 16,
+            boxShadow: '0 8px 32px rgba(0, 120, 212, 0.15)',
+            border: '1px solid rgba(255, 255, 255, 0.8)',
           }}
         >
-          <p style={{ fontSize: 18, fontWeight: 500 }}>No components match your filters</p>
-          <p style={{ fontSize: 14, marginTop: 8 }}>Try adjusting your filter criteria</p>
+          <p style={{ fontSize: 18, fontWeight: 600, color: '#0078d4', margin: 0 }}>No components match your filters</p>
+          <p style={{ fontSize: 14, marginTop: 8, color: '#4a6785', margin: 0 }}>Try adjusting your filter criteria</p>
         </div>
       )}
     </div>
