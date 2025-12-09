@@ -1,0 +1,117 @@
+/* Inter font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Typography */
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Color scheme */
+  color-scheme: light;
+  color: #1f2937;
+  background-color: #f8fafc;
+
+  /* Font rendering */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* TOGAF Layer Colors */
+  --color-business: #2563eb;
+  --color-business-bg: #dbeafe;
+  --color-application: #059669;
+  --color-application-bg: #d1fae5;
+  --color-data: #d97706;
+  --color-data-bg: #fef3c7;
+  --color-technology: #7c3aed;
+  --color-technology-bg: #ede9fe;
+
+  /* Security Domain Colors */
+  --color-identity: #3b82f6;
+  --color-authentication: #ef4444;
+  --color-authorization: #22c55e;
+  --color-governance: #a855f7;
+  --color-monitoring: #f59e0b;
+  --color-infrastructure: #6b7280;
+
+  /* Risk Level Colors */
+  --color-risk-critical: #dc2626;
+  --color-risk-high: #ea580c;
+  --color-risk-medium: #ca8a04;
+  --color-risk-low: #16a34a;
+
+  /* UI Colors */
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-border: #e2e8f0;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text-primary: #1f2937;
+  --color-text-secondary: #64748b;
+  --color-text-muted: #94a3b8;
+}
+
+/* Global element styles */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Typography scale */
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* Button reset */
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Input reset */
+input {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Link styles */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
