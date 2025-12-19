@@ -28,8 +28,13 @@ const ViewModeToggle: React.FC = () => {
               onClick={() => setViewMode(mode.id)}
               style={{
                 ...styles.modeButton,
-                backgroundColor: isActive ? '#3b82f6' : 'white',
-                color: isActive ? 'white' : '#64748b',
+                background: isActive
+                  ? 'linear-gradient(180deg, #0078d4 0%, #106ebe 100%)'
+                  : 'linear-gradient(180deg, #ffffff 0%, #e6f2ff 50%, #cce5ff 100%)',
+                color: isActive ? 'white' : '#4a6785',
+                boxShadow: isActive
+                  ? '0 4px 8px rgba(0, 120, 212, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2)'
+                  : '0 2px 4px rgba(0, 120, 212, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
               }}
               aria-pressed={isActive}
               aria-label={`${mode.label} view`}
@@ -47,8 +52,13 @@ const ViewModeToggle: React.FC = () => {
         onClick={toggleRelationships}
         style={{
           ...styles.relationshipButton,
-          backgroundColor: state.showRelationships ? '#10b98115' : 'white',
-          borderColor: state.showRelationships ? '#10b981' : '#e2e8f0',
+          background: state.showRelationships
+            ? 'linear-gradient(180deg, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.25) 100%)'
+            : 'linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%)',
+          borderColor: state.showRelationships ? '#10b981' : 'rgba(255, 255, 255, 0.6)',
+          boxShadow: state.showRelationships
+            ? '0 2px 8px rgba(16, 185, 129, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.5)'
+            : '0 2px 4px rgba(0, 120, 212, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
         }}
         aria-pressed={state.showRelationships}
         title={state.showRelationships ? 'Hide relationships' : 'Show relationships'}
@@ -73,9 +83,10 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: 'center',
     gap: 12,
     padding: 8,
-    backgroundColor: 'white',
-    borderRadius: 8,
-    border: '1px solid #e2e8f0',
+    background: 'linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(224,243,255,0.9) 100%)',
+    borderRadius: 10,
+    border: '1px solid rgba(255, 255, 255, 0.8)',
+    boxShadow: '0 4px 16px rgba(0, 120, 212, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
   },
   viewModes: {
     display: 'flex',
@@ -88,29 +99,32 @@ const styles: Record<string, React.CSSProperties> = {
     width: 36,
     height: 36,
     border: 'none',
-    borderRadius: 6,
+    borderRadius: 8,
     cursor: 'pointer',
-    transition: 'all 0.15s ease',
+    transition: 'all 0.2s ease',
+    boxShadow: '0 2px 4px rgba(0, 120, 212, 0.1)',
   },
   divider: {
     width: 1,
     height: 24,
-    backgroundColor: '#e2e8f0',
+    background: 'linear-gradient(180deg, rgba(0, 120, 212, 0.1) 0%, rgba(0, 120, 212, 0.2) 50%, rgba(0, 120, 212, 0.1) 100%)',
   },
   relationshipButton: {
     display: 'flex',
     alignItems: 'center',
     gap: 6,
     padding: '6px 12px',
-    border: '1px solid',
-    borderRadius: 6,
+    border: '1px solid rgba(255, 255, 255, 0.6)',
+    borderRadius: 8,
     cursor: 'pointer',
-    transition: 'all 0.15s ease',
-    backgroundColor: 'white',
+    transition: 'all 0.2s ease',
+    background: 'linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%)',
+    boxShadow: '0 2px 4px rgba(0, 120, 212, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
   },
   relationshipLabel: {
     fontSize: 13,
-    fontWeight: 500,
+    fontWeight: 600,
+    fontFamily: "'Segoe UI', Tahoma, sans-serif",
   },
 };
 

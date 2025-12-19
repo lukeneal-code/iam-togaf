@@ -28,45 +28,78 @@ const LayerSection: React.FC<LayerSectionProps> = ({
 
   return (
     <g className={`layer-section layer-${id}`}>
-      {/* Background rectangle */}
+      {/* Aero glass background with gradient */}
+      <defs>
+        <linearGradient id={`layer-bg-${id}`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor={backgroundColor} stopOpacity="0.7" />
+          <stop offset="100%" stopColor={backgroundColor} stopOpacity="0.4" />
+        </linearGradient>
+        <linearGradient id={`layer-header-${id}`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor={color} stopOpacity="0.25" />
+          <stop offset="50%" stopColor={color} stopOpacity="0.15" />
+          <stop offset="100%" stopColor={color} stopOpacity="0.1" />
+        </linearGradient>
+      </defs>
+
+      {/* Background rectangle - glass panel */}
       <rect
         x={20}
         y={yPosition}
         width={width - 40}
         height={height}
-        rx={12}
-        ry={12}
-        fill={backgroundColor}
-        opacity={0.5}
+        rx={16}
+        ry={16}
+        fill={`url(#layer-bg-${id})`}
+        stroke="rgba(255, 255, 255, 0.6)"
+        strokeWidth={1}
+      />
+      {/* Inner shadow/glow */}
+      <rect
+        x={21}
+        y={yPosition + 1}
+        width={width - 42}
+        height={height - 2}
+        rx={15}
+        ry={15}
+        fill="none"
         stroke={color}
         strokeWidth={1}
-        strokeOpacity={0.3}
+        strokeOpacity={0.2}
       />
 
-      {/* Layer header bar */}
+      {/* Layer header bar - glossy gradient */}
       <rect
         x={20}
         y={yPosition}
         width={width - 40}
-        height={40}
-        rx={12}
-        ry={12}
-        fill={color}
-        opacity={0.15}
+        height={44}
+        rx={16}
+        ry={16}
+        fill={`url(#layer-header-${id})`}
+        clipPath={`inset(0 0 20px 0 round 16px)`}
       />
       <rect
         x={20}
-        y={yPosition + 28}
+        y={yPosition + 30}
         width={width - 40}
-        height={12}
-        fill={color}
-        opacity={0.15}
+        height={14}
+        fill={`url(#layer-header-${id})`}
+      />
+      {/* Header shine line */}
+      <line
+        x1={30}
+        y1={yPosition + 44}
+        x2={width - 50}
+        y2={yPosition + 44}
+        stroke={color}
+        strokeWidth={1}
+        strokeOpacity={0.2}
       />
 
       {/* Layer icon */}
       <foreignObject
         x={35}
-        y={yPosition + 8}
+        y={yPosition + 10}
         width={24}
         height={24}
       >
@@ -75,44 +108,21 @@ const LayerSection: React.FC<LayerSectionProps> = ({
         </div>
       </foreignObject>
 
-      {/* Layer name */}
+      {/* Layer name - Aero style */}
       <text
         x={65}
-        y={yPosition + 25}
+        y={yPosition + 28}
         fontSize={14}
         fontWeight={600}
         fill={color}
         style={{
-          fontFamily: 'Inter, system-ui, sans-serif',
+          fontFamily: "'Segoe UI', Tahoma, sans-serif",
           userSelect: 'none',
+          textShadow: '0 1px 0 rgba(255, 255, 255, 0.5)',
         }}
       >
         {name}
       </text>
-
-      {/* Subtle pattern overlay for visual distinction */}
-      <defs>
-        <pattern
-          id={`pattern-${id}`}
-          x="0"
-          y="0"
-          width="20"
-          height="20"
-          patternUnits="userSpaceOnUse"
-        >
-          <circle cx="1" cy="1" r="1" fill={color} opacity="0.05" />
-        </pattern>
-      </defs>
-      <rect
-        x={20}
-        y={yPosition + 40}
-        width={width - 40}
-        height={height - 40}
-        fill={`url(#pattern-${id})`}
-        rx={0}
-        ry={0}
-        clipPath={`inset(0 round 0 0 12px 12px)`}
-      />
     </g>
   );
 };

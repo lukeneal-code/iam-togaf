@@ -61,18 +61,20 @@ const LayerToggle: React.FC = () => {
 const styles: Record<string, React.CSSProperties> = {
   container: {
     padding: 16,
-    backgroundColor: 'white',
-    borderRadius: 8,
-    border: '1px solid #e2e8f0',
+    background: 'linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(224,243,255,0.9) 100%)',
+    borderRadius: 12,
+    border: '1px solid rgba(255, 255, 255, 0.8)',
+    boxShadow: '0 4px 16px rgba(0, 120, 212, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
   },
   title: {
     fontSize: 13,
     fontWeight: 600,
-    color: '#374151',
+    color: '#0078d4',
     textTransform: 'uppercase',
     letterSpacing: '0.05em',
     margin: 0,
     marginBottom: 12,
+    textShadow: '0 1px 0 rgba(255, 255, 255, 0.8)',
   },
   layerList: {
     display: 'flex',
@@ -85,17 +87,19 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 12,
     width: '100%',
     padding: '10px 12px',
-    border: '1px solid #e2e8f0',
-    borderRadius: 8,
+    border: '1px solid rgba(255, 255, 255, 0.6)',
+    borderRadius: 10,
     cursor: 'pointer',
-    transition: 'all 0.15s ease',
+    transition: 'all 0.2s ease',
     textAlign: 'left',
+    boxShadow: '0 2px 8px rgba(0, 120, 212, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
   },
   layerIndicator: {
     width: 4,
     height: 32,
     borderRadius: 2,
     flexShrink: 0,
+    boxShadow: '0 0 8px rgba(0, 120, 212, 0.3)',
   },
   layerContent: {
     flex: 1,
@@ -108,11 +112,12 @@ const styles: Record<string, React.CSSProperties> = {
   },
   layerName: {
     fontSize: 14,
-    fontWeight: 500,
+    fontWeight: 600,
+    fontFamily: "'Segoe UI', Tahoma, sans-serif",
   },
   visibilityIcon: {
     flexShrink: 0,
-    opacity: 0.7,
+    opacity: 0.8,
   },
 };
 

@@ -1,16 +1,16 @@
-/* Inter font from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* Frutiger Aero Theme - Glossy, optimistic, nature-tech aesthetic */
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&family=Trebuchet+MS&display=swap');
 
 :root {
-  /* Typography */
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Typography - Clean, rounded sans-serif */
+  font-family: 'Segoe UI', 'Trebuchet MS', Tahoma, Geneva, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
-  /* Color scheme */
+  /* Color scheme - Bright, optimistic */
   color-scheme: light;
-  color: #1f2937;
-  background-color: #f8fafc;
+  color: #1a3a5c;
+  background-color: #e8f4fc;
 
   /* Font rendering */
   font-synthesis: none;
@@ -18,85 +18,141 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* TOGAF Layer Colors */
-  --color-business: #2563eb;
-  --color-business-bg: #dbeafe;
-  --color-application: #059669;
-  --color-application-bg: #d1fae5;
-  --color-data: #d97706;
-  --color-data-bg: #fef3c7;
-  --color-technology: #7c3aed;
-  --color-technology-bg: #ede9fe;
+  /* Frutiger Aero Color Palette */
+  --aero-sky-start: #87ceeb;
+  --aero-sky-end: #e0f3ff;
+  --aero-ocean-start: #0078d4;
+  --aero-ocean-end: #00bfff;
+  --aero-grass-start: #7cb342;
+  --aero-grass-end: #aed581;
+  --aero-sun-start: #ffb300;
+  --aero-sun-end: #ffe082;
 
-  /* Security Domain Colors */
-  --color-identity: #3b82f6;
-  --color-authentication: #ef4444;
-  --color-authorization: #22c55e;
-  --color-governance: #a855f7;
-  --color-monitoring: #f59e0b;
-  --color-infrastructure: #6b7280;
+  /* Glass effect colors */
+  --glass-white: rgba(255, 255, 255, 0.7);
+  --glass-white-border: rgba(255, 255, 255, 0.9);
+  --glass-blue: rgba(135, 206, 235, 0.3);
+  --glass-shadow: rgba(0, 120, 212, 0.15);
+
+  /* TOGAF Layer Colors - Aero style */
+  --color-business: #0078d4;
+  --color-business-bg: linear-gradient(180deg, #cce5ff 0%, #e6f2ff 100%);
+  --color-application: #00a86b;
+  --color-application-bg: linear-gradient(180deg, #c8f7dc 0%, #e8fcf1 100%);
+  --color-data: #ff8c00;
+  --color-data-bg: linear-gradient(180deg, #ffe4b8 0%, #fff5e6 100%);
+  --color-technology: #8b5cf6;
+  --color-technology-bg: linear-gradient(180deg, #e4d9fc 0%, #f3eeff 100%);
+
+  /* Security Domain Colors - Vibrant Aero */
+  --color-identity: #0078d4;
+  --color-authentication: #e81123;
+  --color-authorization: #107c10;
+  --color-governance: #8661c5;
+  --color-monitoring: #ff8c00;
+  --color-infrastructure: #5c6bc0;
 
   /* Risk Level Colors */
-  --color-risk-critical: #dc2626;
-  --color-risk-high: #ea580c;
-  --color-risk-medium: #ca8a04;
-  --color-risk-low: #16a34a;
+  --color-risk-critical: #e81123;
+  --color-risk-high: #ff6d00;
+  --color-risk-medium: #ffb300;
+  --color-risk-low: #107c10;
 
   /* UI Colors */
-  --color-primary: #3b82f6;
-  --color-primary-hover: #2563eb;
-  --color-border: #e2e8f0;
-  --color-background: #f8fafc;
-  --color-surface: #ffffff;
-  --color-text-primary: #1f2937;
-  --color-text-secondary: #64748b;
-  --color-text-muted: #94a3b8;
+  --color-primary: #0078d4;
+  --color-primary-hover: #106ebe;
+  --color-border: rgba(0, 120, 212, 0.2);
+  --color-background: linear-gradient(180deg, #e8f4fc 0%, #d4eaf7 100%);
+  --color-surface: rgba(255, 255, 255, 0.85);
+  --color-text-primary: #1a3a5c;
+  --color-text-secondary: #4a6785;
+  --color-text-muted: #7a9bb8;
 }
 
-/* Global element styles */
+/* Aero sky gradient background */
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: linear-gradient(180deg, #87ceeb 0%, #e0f3ff 50%, #f0f9ff 100%);
+  background-attachment: fixed;
+}
+
+/* Glass panel base style */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  box-shadow:
+    0 8px 32px rgba(0, 120, 212, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 120, 212, 0.1);
+}
+
+/* Glossy button base */
+.glossy-button {
+  background: linear-gradient(180deg, #ffffff 0%, #e6f2ff 50%, #cce5ff 100%);
+  border: 1px solid rgba(0, 120, 212, 0.3);
+  border-radius: 6px;
+  box-shadow:
+    0 2px 4px rgba(0, 120, 212, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: all 0.2s ease;
+}
+
+.glossy-button:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #d4eaf7 50%, #b8dcf0 100%);
+  box-shadow:
+    0 4px 8px rgba(0, 120, 212, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 /* Typography scale */
 h1 {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
+  color: #0a5a8c;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 h2 {
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.4;
+  color: #1a6aa8;
 }
 
 h3 {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.5;
+  color: #2a7ab8;
 }
 
 h4 {
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.5;
+  color: #3a8ac8;
 }
 
 p {
   font-size: 0.875rem;
   line-height: 1.6;
+  color: #4a6785;
 }
 
-/* Button reset */
+/* Button reset with Aero style */
 button {
   font-family: inherit;
   font-size: inherit;
   cursor: pointer;
   border: none;
   background: none;
+  transition: all 0.2s ease;
 }
 
 /* Input reset */
@@ -114,4 +170,25 @@ a {
 a:hover {
   color: var(--color-primary-hover);
   text-decoration: underline;
+}
+
+/* Scrollbar styling - Aero glass */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(90deg, #e8f4fc, #f0f9ff);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b8dcf0, #87ceeb);
+  border-radius: 6px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #87ceeb, #5fb3e0);
 }
